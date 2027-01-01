@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>お米爆弾ゲーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7a2e1d">
+  <meta name="description" content="お米を炊いて「うまい！」。爆弾で壁をドカン！ どっちで遊ぶ？">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="お米爆弾ゲーム">
+  <meta property="og:description" content="お米を炊いて「うまい！」。爆弾で壁をドカン！ どっちで遊ぶ？">
+  <meta property="og:url" content="https://glico800.github.io/iori-okome-bakudan/">
+  <meta property="og:image" content="https://glico800.github.io/iori-okome-bakudan/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="title">
+  <!-- 絵は ぜんぶ この canvas に かく。上に 文字と ボタンを かさねる -->
+  <canvas id="cv" role="img" aria-label="お米を炊いて壁を壊すゲームの画面"></canvas>
+  <section id="title"><h1><span>お米爆弾</span><span>ゲーム</span></h1><div id="menu"><button id="goRice" class="big" type="button">お米を炊く</button><button id="goBomb" class="big" type="button">爆弾で壁を壊す</button><small>声：HTS Voice "Mei" © 名古屋工業大学 MMDAgent Project Team（CC BY 3.0）</small></div></section>
+  <button id="home" class="chip" type="button" hidden>タイトル<br>に戻る</button>
+  <p id="ask" aria-live="polite" hidden></p>
+  <b id="money" hidden></b>
+  <!-- 爆弾を 強くする ボタン。お金が たまると ひかる -->
+  <button id="buy" type="button" hidden><span id="buyName"></span><span id="buyCost"></span></button>
+  <button id="next" class="big" type="button" hidden></button>
+  <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</main>
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

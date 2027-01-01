@@ -1,0 +1,73 @@
+:root{color-scheme:light;--ink:#47302c;--paper:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#a9e0ef;color:var(--ink);font:16px/1.3 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;touch-action:none;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid #1f5fc4;outline-offset:6px}
+
+/* 上に出る表示 */
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;pointer-events:none}
+header p,#mute{margin:0;height:48px;padding:0 14px;display:flex;align-items:center;gap:5px;border-radius:18px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:15px;white-space:nowrap}
+header b{font-size:24px;font-weight:400}
+#when{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:13px;line-height:1.15}
+#when i{font-style:normal}
+#when b{font-size:19px}
+#purse{background:#ffd84a}
+#mute{pointer-events:auto;width:50px;padding:0;justify-content:center}
+#mute svg{width:26px;height:26px}
+#mute[aria-pressed=true] .wave{display:none}
+#mute[aria-pressed=false] .off{display:none}
+
+/* ひとことの吹き出し */
+#say{position:absolute;left:0;right:0;top:76px;text-align:center;pointer-events:none}
+#say span{display:inline-block;padding:.3em .8em .4em;border-radius:999px;background:var(--paper);border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:clamp(18px,5.4vw,28px);animation:pop .3s cubic-bezier(.3,1.7,.5,1) both}
+
+/* 見る場所を変えるボタン */
+nav{position:absolute;left:12px;top:134px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+nav button{height:46px;padding:0 14px 2px;border:3px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:0 4px 0 var(--ink);font-size:15px;white-space:nowrap}
+nav button:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+#see{background:#8fdcf0}
+
+/* のぼるボタン、直そうボタン */
+#up,#fix{position:absolute;left:50%;bottom:clamp(14px,5vh,56px);translate:-50% 0;width:min(78%,340px);height:clamp(52px,12vh,96px);border:5px solid var(--paper);border-radius:28px;background:#d8362f;color:#fff;font-size:clamp(22px,7vw,34px);box-shadow:0 0 0 4px var(--ink),0 9px 0 4px var(--ink)}
+#fix{background:#1f7fd0;font-size:clamp(26px,8vw,40px);animation:hey .28s ease-in-out infinite alternate}
+#fix:active,#up:active,#up.on{translate:-50% 6px;box-shadow:0 0 0 4px var(--ink),0 3px 0 4px var(--ink)}
+#up:disabled{background:#b9ada3;cursor:default}
+#up.full{animation:hey .5s ease-in-out infinite alternate}
+#up.on{animation:none}
+
+/* お家のお店 */
+#home{position:absolute;left:0;right:0;bottom:0;height:42%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 10px 20px}
+#shop{flex:1;width:100%;max-width:640px;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;align-content:start;padding:8px;border:3px solid var(--ink);border-radius:18px;background:#fff3d9}
+#shop button{display:flex;flex-direction:column;align-items:center;padding:4px 2px 7px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);font-size:14px;line-height:1.3;touch-action:pan-y}
+#shop img{width:60px;height:60px}
+#shop b{font-weight:400;padding:0 8px 1px;border-radius:9px;background:#ffd84a}
+#shop .poor b{background:#e4dccf}
+#shop .poor img{opacity:.55}
+#shop .got{background:#d3efc6;cursor:default}
+#shop .got b{background:none}
+#leave{flex:none;min-width:min(70%,260px);height:60px;padding:0 26px 3px;border:4px solid var(--paper);border-radius:22px;background:#4a4fb0;color:#fff;font-size:24px;box-shadow:0 0 0 4px var(--ink),0 7px 0 4px var(--ink)}
+#leave.day{background:#d8362f}
+
+/* 横長の画面では、ボタンとお店を右に置く */
+@media (min-aspect-ratio:11/10){
+  #up,#fix{left:auto;right:max(40px,5vw);translate:0 0;width:26%;font-size:clamp(18px,2.6vw,32px)}
+  #up:active,#up.on,#fix:active{translate:0 6px}
+  #home{left:50%;height:auto;top:72px}
+  .athome #say{right:50%}
+  #title div{flex-direction:row}
+}
+
+/* 最初の画面 */
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12vh 16px 5vh;text-align:center;pointer-events:none}
+#title div{display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{margin:0;font-size:clamp(48px,min(20vw,15vh),120px);font-weight:400;line-height:1.08;color:var(--paper);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--ink))}
+h1 span{display:block}
+#go{pointer-events:auto;min-height:64px;padding:10px 38px 13px;border:5px solid var(--paper);border-radius:28px;background:#d8362f;color:#fff;font-size:clamp(23px,6.6vw,34px);box-shadow:0 0 0 4px var(--ink),0 9px 0 4px var(--ink)}
+#reset{pointer-events:auto;min-height:44px;padding:6px 18px 8px;border:3px solid var(--ink);border-radius:16px;background:var(--paper);font-size:15px}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes hey{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

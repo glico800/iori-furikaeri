@@ -1,0 +1,145 @@
+:root{color-scheme:light;--ink:#1d2b4f;--sun:#ffcf33;--red:#ff5a5f;--sky:#8fd3f0;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 18px/1.4 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+section{position:absolute;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,p{margin:0;font-weight:400}
+#factText,#cardText{text-wrap:balance;word-break:auto-phrase}
+h2{font-size:28px}
+
+/* ボタン。下に あつみが あって、おすと へこむ */
+button{font:inherit;color:inherit;cursor:pointer;min-height:56px;padding:6px 18px;border-radius:18px;background:#fff;border:var(--line);box-shadow:0 5px 0 var(--ink);touch-action:manipulation}
+button:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #0b57d0;outline-offset:4px}
+.big{min-height:72px;background:var(--sun);font-size:28px}
+#mute{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));width:56px;padding:0;display:grid;place-items:center;z-index:3}
+#mute svg{width:28px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+
+/* さいしょの 画面 */
+#title{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-block:max(84px,11vh) 28px;text-align:center}
+h1{font-size:clamp(52px,14.5vw,120px);line-height:1.1;white-space:nowrap;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#title .big{min-width:270px;min-height:90px;font-size:36px}
+#title small{display:block;margin-top:20px;font-size:12px;color:var(--ink)}
+
+/* ホーム */
+#home{display:flex;flex-direction:column}
+#panel{padding:14px 84px 12px 16px;display:grid;gap:14px}
+#start{min-height:96px;font-size:36px;line-height:1.15;animation:pulse .8s ease-in-out infinite alternate}
+#start small{display:block;font-size:17px}
+#sub{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin-right:-68px}
+#sub button{white-space:nowrap;padding-inline:6px}
+#toPaint{background:linear-gradient(100deg,#ff8b8e 0 33%,#fff 33% 66%,#7cc4ff 66%)}
+#meter{margin-right:-68px}
+@keyframes pulse{to{scale:1.025}}
+/* プレゼントまで あと なん問か */
+.meter{display:grid;grid-template-columns:repeat(10,1fr) 1.7em;gap:5px;align-items:center;background:#fff;border:var(--line);border-radius:18px;padding:8px 10px}
+.meter i{aspect-ratio:1;max-height:26px;width:100%;max-width:26px;margin:auto;border-radius:50%;background:#dfe6ef}
+.meter i.on{background:var(--red)}
+.meter b{font-size:26px;line-height:1;text-align:right}
+#ropes{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 14px 40px;background:#ffffffa8;border-top:var(--line)}
+.lv{max-width:1000px;margin:0 auto 26px}
+.lv header{display:flex;align-items:center;gap:12px}
+.lv header button{min-height:48px;font-size:19px;white-space:nowrap}
+.lv.done header button{background:var(--sun)}
+.lv.lock header b{opacity:.65}
+.lv header b{font-weight:400;font-size:20px}
+.lv header span{margin-left:auto}
+.rows{display:grid;gap:0 18px}
+/* ひもに つるした 国旗 */
+.rope{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:clamp(76px,20vw,104px);padding:0 6px}
+.rope svg{position:absolute;inset:0;width:100%;height:36px;overflow:visible}
+.rope button{all:unset;cursor:pointer;position:relative;justify-self:center;align-self:start;width:88%;max-width:104px;touch-action:manipulation}
+.rope img{display:block;width:100%;height:clamp(38px,10.5vw,62px);object-fit:contain;object-position:top;filter:drop-shadow(0 2px 1px #1d2b4f66)}
+.rope button:focus-visible{outline:4px solid #0b57d0;outline-offset:3px}
+.rope i{display:grid;place-items:center;height:clamp(36px,10vw,58px);margin:auto;width:92%;border:2px dashed #8295ab;border-top-style:solid;background:#eef3f8;color:#73859b;font-style:normal;border-radius:0 0 6px 6px}
+
+/* クイズ。たて長は 上に 旗、下に ボタン */
+#play{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#play header{display:flex;align-items:center;gap:14px;padding:12px 84px 0 14px}
+#quit{width:56px;padding:0;font-size:30px;line-height:1;flex:none}
+#dots{display:flex;gap:8px;flex:1;justify-content:center}
+#dots i{width:26px;height:26px;border-radius:50%;border:var(--line);background:#fff}
+#dots i.now{scale:1.25;background:var(--sun)}
+#dots i.ok{background:#36c26b}
+#dots i.ng{background:#a9b6c6}
+#ctrl{padding:0 16px 22px;display:grid;gap:14px;width:min(620px,100%);margin:auto;min-height:326px;align-content:end}
+#ask{justify-self:center;background:var(--ink);color:#fff;border-radius:99px;padding:6px 22px;font-size:22px;text-align:center}
+#ans{display:grid;gap:14px}
+#ans button{min-height:78px;font-size:var(--fs,30px);line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}
+#ans.paint{grid-template-columns:1fr 1fr}
+#ans.paint button{background:var(--c);color:var(--t);font-size:26px;min-height:78px}
+#ans button.ok{background:#36c26b;color:#fff}
+#ans button.off{opacity:.3;pointer-events:none}
+#dunno{justify-self:center;min-width:200px;background:#e3e9f1}
+#fact{background:#fff;border:var(--line);border-radius:22px;padding:16px;text-align:center;display:grid;gap:10px;animation:pop .25s cubic-bezier(.3,1.5,.5,1)}
+#factName{font-size:26px;line-height:1.2}
+#factText{font-size:20px;line-height:1.5}
+.shake{animation:shake .3s linear}
+@keyframes shake{25%{translate:-9px}50%{translate:9px}75%{translate:-6px}}
+@keyframes pop{from{scale:.7}}
+
+/* けっか */
+#result{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-inline:16px;text-align:center}
+#resHead{font-size:clamp(36px,9.5vw,64px);line-height:1.2;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+#resFlags{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px;width:min(560px,100%)}
+#resFlags i{position:absolute;right:-7px;top:-9px;width:26px;height:26px;border-radius:50%;border:5px solid var(--red);background:#fff}
+#resFlags button{position:relative;width:30%;padding:8px 3px;display:grid;gap:4px;justify-items:center;align-content:center;font-size:13px;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
+#resFlags img{height:46px;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 1px #1d2b4f)}
+#resFlags .ng{background:#d3dbe5}
+#resNote{font-size:14px;background:#ffffffd0;border-radius:99px;padding:3px 14px}
+#resMeter{width:min(460px,100%)}
+#resBtns{display:grid;gap:14px;width:min(360px,100%)}
+
+/* プレゼント */
+#gift{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding-inline:16px}
+#giftHead{background:#fff;border:var(--line);border-radius:22px;padding:8px 22px;font-size:26px}
+#box{all:unset;cursor:pointer;width:min(62vw,40vh);animation:wob .5s ease-in-out infinite alternate}
+#box svg{display:block;width:100%;overflow:visible}
+#box.open{animation:none;pointer-events:none}
+#box.open #lid{transform:translate(70px,-120px) rotate(38deg);opacity:0;transition:.35s ease-out}
+@keyframes wob{from{rotate:-4deg}to{rotate:4deg}}
+#item{background:#fff;border:var(--line);border-radius:30px;padding:18px 26px 22px;animation:pop .35s cubic-bezier(.3,1.7,.5,1)}
+#item b{display:block;font:min(40vw,24vh)/1.15 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#item span{font-size:26px}#item small{display:block;font-size:17px}
+#giftOk{min-width:240px}
+#gifts{background:#fff4d6;display:flex;flex-direction:column}
+#gifts header{display:flex;align-items:center;gap:16px;padding:12px 84px 12px 14px}
+#gifts h2{white-space:nowrap}
+#giftGrid{flex:1;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:8px 14px 40px;align-content:start}
+#giftGrid div{background:#fff;border:var(--line);border-radius:18px;padding:8px 4px 10px;text-align:center;font-size:13px;line-height:1.25}
+#giftGrid b{display:block;font:52px/1.25 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#giftGrid .no{background:#f1e4bd;border-style:dashed;color:#6f6137}
+#giftGrid .no b{font-family:inherit;font-weight:400}
+
+/* 国旗の カード */
+#card{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#1d2b4f99;padding:16px}
+#cardBox{background:#fff;border:var(--line);border-radius:26px;padding:22px 18px;width:min(460px,100%);max-height:100%;overflow:auto;text-align:center;display:grid;gap:10px;justify-items:center;animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+#cardImg{width:auto;max-width:86%;height:min(180px,28vh);object-fit:contain;filter:drop-shadow(0 0 1.5px #1d2b4f)}
+#cardArea{background:#e3e9f1;border-radius:99px;padding:2px 14px;font-size:15px}
+#cardText{font-size:21px;line-height:1.5}
+#cardOk{min-width:200px;min-height:60px}
+
+@media (min-width:700px){.rows{grid-template-columns:1fr 1fr}.rope{height:104px}.rope img{height:58px}.rope i{height:54px}body{font-size:20px}#panel{max-width:800px;width:100%;margin:auto;padding-right:90px}#resFlags button{width:17%}#resFlags{width:min(760px,100%)}}
+/* よこ長：左に 旗、右に ボタン */
+@media (orientation:landscape){
+  #play{grid-template:auto minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr)}
+  #play header{grid-column:1/3}
+  #ctrl{align-content:center;min-height:0;padding:0 24px 12px 8px}
+  #title{padding-top:9vh}
+}
+/* スマホの よこ */
+@media (orientation:landscape) and (max-height:520px){
+  button{min-height:44px}.big{min-height:52px;font-size:22px}h1{font-size:16vh;-webkit-text-stroke-width:10px}
+  #title .big{min-height:60px;font-size:26px}#title small{margin-top:12px}
+  #panel{grid-template-columns:1fr 1.2fr;gap:8px 12px;padding-block:10px 8px;max-width:none}#start{min-height:52px;font-size:24px}#start small{display:inline;margin-left:8px;font-size:14px}#sub{margin:0}#meter{grid-column:1/3}#sub button{font-size:15px}
+  .meter{padding:3px 8px}.meter i{max-height:16px;max-width:16px}.meter b{font-size:18px}
+  #ctrl{gap:8px}#ask{font-size:17px;padding:3px 16px}#ans{gap:9px}#ans button,#ans.paint button{min-height:52px;font-size:min(var(--fs,22px),22px)}#fact{padding:10px;gap:6px}#factName{font-size:20px}#factText{font-size:16px}
+  #result{gap:9px}#resHead{font-size:28px}#resFlags{flex-wrap:nowrap}#resFlags button{padding:4px;font-size:11px}#resFlags img{height:32px}#resNote{display:none}#resBtns{grid-template-columns:1.6fr 1fr;width:min(480px,100%)}
+  #gift{gap:10px}#giftHead{font-size:18px;padding:3px 16px}#item{padding:6px 24px 8px}#item b{font-size:28vh}#item span{font-size:18px}#item small{font-size:13px}
+  #cardBox{padding:12px;gap:5px}#cardText{font-size:17px}#cardOk{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

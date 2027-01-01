@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ルーム</title>
+  <meta name="claude:search" content="空き家に家具を置いて、だれかに買ってもらうゲーム。家でもビルでも何階建てでも作れて、指で家具を引っぱって部屋に置く。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8fd0ee">
+  <meta name="description" content="空き家に家具を置くと、だれかが買いに来るゲームです。">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="title">
+  <!-- 家と 家具と 人は ぜんぶ この canvas に かく -->
+  <canvas id="cv" role="img" aria-label="部屋の中が見える家"></canvas>
+
+  <section id="title"><h1>ルーム</h1><button id="go" class="big" type="button">はじめる</button></section>
+
+  <!-- あそぶ 画面の ボタン -->
+  <section id="play" hidden>
+    <div id="bar">
+      <button id="toTown" class="chip" type="button">街</button><button id="night" class="chip" type="button">夜</button><button id="zoom" class="chip" type="button" hidden>全体</button>
+      <i></i>
+      <button id="undo" class="chip" type="button" disabled>戻す</button>
+    </div>
+    <div id="acts"><button id="clean" class="chip" type="button" hidden>アルコールでそうじ</button><button id="deal" class="big" type="button" hidden></button></div>
+  </section>
+
+  <!-- 下（横長では 右）の 家具だな -->
+  <section id="shelf" hidden>
+    <div id="tabs" role="tablist" aria-label="家具の種類"></div>
+    <div id="tray"></div>
+    <!-- 置いた 家具を さわると 出る -->
+    <div id="panel" hidden><div id="iro"></div><div id="ops"><button id="flip" class="chip" type="button">向き</button><button id="copy" class="chip" type="button">もう1つ</button><button id="stow" class="chip" type="button">しまう</button><button id="shut" class="chip red" type="button">OK</button></div></div>
+  </section>
+
+  <!-- どんな 家に するか -->
+  <section id="plan" hidden>
+    <h2>どんな家にする？</h2>
+    <div class="row"><button id="kHouse" class="chip" type="button">ふつうの家</button><button id="kBuil" class="chip" type="button">ビル</button></div>
+    <div class="row"><button id="less" class="chip pm" type="button" aria-label="1階へらす">−</button><b id="kai" aria-live="polite"></b><button id="more" class="chip pm" type="button" aria-label="1階ふやす">＋</button></div>
+    <div id="roofs" class="row"></div>
+    <button id="build" class="big" type="button">これにする！</button>
+  </section>
+
+  <section id="town" class="sheet" hidden><header><button id="back" class="chip" type="button">戻る</button><h2>作った家</h2></header><div id="townBox"></div></section>
+
+  <div id="toast" role="status" hidden></div>
+  <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</main>
+<script src="kagu.js"></script>
+<script src="hito.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

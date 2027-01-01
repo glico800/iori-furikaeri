@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>振り返り</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f7f86">
+  <meta name="description" content="今まで作ったゲームが棚にならんでいます。同時に押すと合体します。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="振り返り">
+  <meta property="og:description" content="今まで作ったゲームが棚にならんでいます。同時に押すと合体します。">
+  <meta property="og:url" content="https://glico800.github.io/iori-furikaeri/">
+  <meta property="og:image" content="https://glico800.github.io/iori-furikaeri/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="shelf">
+  <!-- 棚 -->
+  <section id="shelf">
+    <header><h1>振り返り</h1><button id="toBook" class="chip" type="button">合体図鑑 <b id="cnt">0</b></button></header>
+    <div id="grid"></div>
+    <footer><p id="tip"></p><button id="pick" class="chip" type="button" aria-pressed="false">1本指で合体</button></footer>
+  </section>
+
+  <!-- 本物の ゲーム（g/ の 中）を そのまま 出す -->
+  <section id="real" hidden><header><button id="realBack" class="chip" type="button">棚に戻る</button><b id="realName"></b></header><div id="realBox"></div></section>
+
+  <!-- 合体ゲームは ぜんぶ この canvas に かく -->
+  <section id="fuse" hidden>
+    <canvas id="cv" role="img" aria-label="合体ゲーム"></canvas>
+    <header><button id="back" class="chip" type="button">棚</button><div id="bar"><i></i><em id="barName"></em></div><button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.400a8 8 0 0 1 0 11.200"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
+    <div id="result" hidden><button id="again" class="big" type="button">もう1回</button><div><button id="swap" class="chip" type="button">入れかえる</button><button id="home" class="chip" type="button">棚に戻る</button></div></div>
+  </section>
+
+  <!-- 合体図鑑 -->
+  <section id="book" hidden><header><button id="bookBack" class="chip" type="button">戻る</button><h2>合体図鑑</h2><b id="bookCnt"></b></header><div id="bookBox"></div></section>
+</main>
+<script src="games.js"></script>
+<script src="map.js"></script>
+<script src="kana.js"></script>
+<script src="chara.js"></script>
+<script src="plays.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

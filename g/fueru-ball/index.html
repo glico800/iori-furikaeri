@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ふえる ボール</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffcf33">
+  <meta name="description" content="まほうでよびだされたボールが、かべにあたるたびにふえていくゲーム。ゆびでなぞると、剣みたいにスパッと切れます。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="ふえる ボール">
+  <meta property="og:description" content="まほうでよびだされたボールが、かべにあたるたびにふえていくゲーム。ゆびでなぞると、剣みたいにスパッと切れます。">
+  <meta property="og:url" content="https://glico800.github.io/iori-fueru-ball/">
+  <meta property="og:image" content="https://glico800.github.io/iori-fueru-ball/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="fast" type="button"><span id="fastText">はやく する</span> <i></i><i></i><i></i></button>
+  <h1>ふえる ボール</h1>
+  <p><span id="num">0</span>こ</p>
+</header>
+
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="ボールが かべに あたって ふえていく ようす"></canvas>
+  <div id="live" aria-live="polite">
+    <div id="full" hidden>
+      <p id="msg">いっぱい！</p>
+      <button id="again" type="button"><span>さいしょから</span> <span>ボールを ふやす</span></button>
+    </div>
+  </div>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>

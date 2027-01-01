@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>海と国旗のパズルの世界を旅しよう！</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a5f86">
+  <meta name="description" content="海の生き物と国旗のパズルで、世界一周の旅に出よう。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="海と国旗のパズルの世界を旅しよう！">
+  <meta property="og:description" content="海の生き物と国旗のパズルで、世界一周の旅に出よう。">
+  <meta property="og:url" content="https://glico800.github.io/iori-umi-kokki-puzzle/">
+  <meta property="og:image" content="https://glico800.github.io/iori-umi-kokki-puzzle/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 絵は ぜんぶ この canvas に かく。上に ボタンを かさねる -->
+<canvas id="cv" role="img" aria-label="パズルと世界地図"></canvas>
+
+<!-- タイトル -->
+<section id="title">
+  <h1><span>海と国旗の</span><span>パズルの世界を</span><span>旅しよう！</span></h1>
+  <div class="modes">
+    <button id="goPiece" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 18h15c-5-12 17-12 12 0h15v14c12-5 12 16 0 11v12H8V42c-9 4-9-14 0-10z" fill="#fff"/></svg><b>ピースをはめる</b></button>
+    <button id="goSwap" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 20h32V9l15 17-15 16V31H8zM52 43H26v-8L12 47l14 12v-8h26z" fill="#fff"/></svg><b>絵を入れかえる</b></button>
+  </div>
+  <button id="goItems" class="sub" type="button">おみやげを見る</button>
+</section>
+
+<!-- 上の ボタン（タイトル いがいで 出る） -->
+<header id="bar" hidden>
+  <button id="toTitle" type="button">タイトル</button>
+  <strong id="name"></strong>
+  <button id="hint" type="button">ヒント</button>
+</header>
+<button id="mute" type="button" aria-label="音を消す"></button>
+
+<!-- 世界地図 -->
+<section id="mapUi" hidden>
+  <div id="laps"></div>
+  <div class="row"><button id="level" class="sub" type="button"></button><button id="start" type="button">出発！</button></div>
+</section>
+
+<!-- 完成したあと -->
+<section id="done" hidden>
+  <p id="get"></p>
+  <p id="fact"></p>
+  <div class="row"><button id="toMap" class="sub" type="button">地図</button><button id="next" type="button">つぎへ</button></div>
+</section>
+
+<!-- おみやげ -->
+<section id="items" hidden></section>
+<div id="toast" role="status"></div>
+
+<script src="world.js"></script>
+<script src="flags.js"></script>
+<script src="gifts.js"></script>
+<script src="sea.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

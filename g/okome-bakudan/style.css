@@ -1,0 +1,42 @@
+:root{color-scheme:light;--ink:#33241f;--paper:#fffaf0;--red:#d8432b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#7a2e1d;color:var(--ink);font:16px/1.35 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+main{position:relative;height:100%;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #2f7f93;outline-offset:4px}
+.big{min-height:74px;padding:8px 38px 12px;border:4px solid var(--ink);border-radius:26px;background:var(--red);color:#fff;font-size:28px;box-shadow:0 7px 0 var(--ink);white-space:nowrap}
+.big:active{translate:0 5px;box-shadow:0 2px 0 var(--ink)}
+.chip{border:3px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+#mute{position:absolute;top:12px;right:12px;width:50px;height:48px;padding:0;display:grid;place-items:center}
+#mute svg{width:26px;height:26px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8vh 12px 3vh;text-align:center;pointer-events:none}
+#title button{pointer-events:auto}
+h1{margin:0;font-weight:400;font-size:min(19vw,14vh);line-height:1.1;color:var(--paper);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--ink))}
+h1 span{display:block;white-space:nowrap}
+#ask{position:absolute;top:12px;left:106px;right:74px;margin:0 auto;max-width:460px;min-height:56px;display:grid;place-items:center;padding:6px 12px 9px;background:var(--paper);border:3.5px solid var(--ink);border-radius:20px;font-size:clamp(16px,4.6vw,22px);text-align:center;pointer-events:none;word-break:auto-phrase;text-wrap:balance}
+.pop{animation:pop .22s cubic-bezier(.3,1.6,.5,1)}
+#next{position:absolute;left:50%;bottom:5vh;translate:-50% 0}
+#menu{display:flex;flex-direction:column;align-items:center;gap:16px}
+#menu .big{width:min(86vw,330px);padding-inline:8px}
+#goRice{background:#fffaf0;color:var(--ink)}
+#menu small{font-family:sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--paper)}
+#home{position:absolute;top:12px;left:12px;width:84px;height:48px;padding:0;font-size:14px;line-height:1.2}
+#money{position:absolute;top:calc(50% - 250px*var(--s));left:50%;translate:-50% 0;font-weight:400;font-size:calc(34px*var(--s));line-height:1;color:#ffd84a;-webkit-text-stroke:calc(8px*var(--s)) var(--ink);paint-order:stroke fill;white-space:nowrap;pointer-events:none}
+#buy{position:absolute;left:calc(50% - 92px*var(--s));top:calc(50% + 208px*var(--s));width:calc(272px*var(--s));height:calc(96px*var(--s));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6px*var(--s));padding:0 4px;border:calc(4px*var(--s)) solid var(--ink);border-radius:calc(24px*var(--s));background:linear-gradient(90deg,#e8b94a var(--full),#cbbda6 var(--full));color:var(--ink);box-shadow:0 calc(6px*var(--s)) 0 var(--ink);line-height:1.1}
+#buyName{font-size:calc(17px*var(--s));white-space:nowrap}
+#buyCost{font-size:calc(25px*var(--s))}
+#buy.can{background:#ffd23f;animation:hint .4s infinite alternate}
+#buy:disabled{background:linear-gradient(90deg,#ff8b8b,#ffd86b,#8be59b,#8bcfff,#cfa6ff);cursor:default}
+#buy.shake{animation:shake .25s}
+/* 横長の 画面 */
+@media (orientation:landscape){h1 span{display:inline-block}#title{padding:5vh 12px 2vh}#menu{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 18px}#menu small{flex-basis:auto}}
+@media (max-height:480px){.big{min-height:56px;font-size:22px}}
+@keyframes hint{to{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{from{transform:scale(.8)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-height:480px){#money{top:74px;left:16px;translate:none;font-size:26px;-webkit-text-stroke-width:6px}}

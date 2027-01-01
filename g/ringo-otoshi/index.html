@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>リンゴ落としゲーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a9ddf0">
+  <meta name="description" content="木のリンゴをゆびでピッと落とすと、ウサギたちがぴょんぴょんはこんでいくゲーム。冬はみんなでパーティーです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="リンゴ落としゲーム">
+  <meta property="og:description" content="木のリンゴをゆびでピッと落とすと、ウサギたちがぴょんぴょんはこんでいくゲーム。冬はみんなでパーティーです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-ringo-otoshi/">
+  <meta property="og:image" content="https://glico800.github.io/iori-ringo-otoshi/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="リンゴの 木と、リンゴを はこぶ ウサギたち"></canvas>
+  <header id="hud" hidden>
+    <p><b id="lap">1</b>しゅうめ</p>
+    <button id="mute" type="button" aria-pressed="false" aria-label="おとを けす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <p>リンゴ<b id="got">0</b></p>
+  </header>
+  <div id="say" aria-live="polite"></div>
+  <div id="title"><h1><span>リンゴ</span><span>落とし</span><span>ゲーム</span></h1><button id="go" type="button">はじめる</button></div>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>

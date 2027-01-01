@@ -1,0 +1,68 @@
+:root{color-scheme:light;--ink:#33222c;--paper:#fffaf0;--red:#e2503f;--ye:#ffd23f;--wood:#c98b4e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#1f7f86;color:var(--ink);font:16px/1.3 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none}
+main{position:relative;height:100%;overflow:hidden}
+section{position:absolute;inset:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+h1,h2,b{margin:0;font-weight:400}
+.big{min-height:66px;padding:4px 38px 8px;border:4px solid var(--ink);border-radius:24px;background:var(--red);color:#fff;font-size:28px;box-shadow:0 6px 0 var(--ink);white-space:nowrap}
+.big:active{translate:0 4px;box-shadow:0 2px 0 var(--ink)}
+.chip{min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:15px;background:var(--paper);font-size:15px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.chip:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--ye)}
+
+/* 棚 */
+#shelf{display:flex;flex-direction:column;background:linear-gradient(90deg,#8f5a30 0 10px,transparent 10px calc(100% - 10px),#8f5a30 calc(100% - 10px)),repeating-linear-gradient(90deg,#1f7f86 0 34px,#23878e 34px 68px);touch-action:none}
+#shelf header{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 4px;gap:8px}
+h1{font-size:clamp(34px,min(10vw,8vh),58px);line-height:1.1;color:var(--ye);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;padding-inline:4px;white-space:nowrap}
+#cnt{color:var(--red);font-size:20px}
+#grid{flex:1;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);padding:0 14px}
+.case{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 9px;border:0;border-bottom:9px solid var(--wood);background:none;box-shadow:inset 0 -3px 0 var(--ink),0 3px 0 var(--ink);touch-action:none;font-size:13px}
+/* ゲームの 箱 */
+.case i{position:relative;display:block;width:var(--s);height:var(--s);border:3px solid var(--ink);border-radius:9px 9px 5px 5px;background:var(--red) center/cover;box-shadow:4px 0 0 -1px #fff6e2,6px 0 0 0 var(--ink);transition:translate .12s,scale .12s,rotate .12s}
+.case span{position:absolute;bottom:-9px;z-index:1;max-width:calc(100% - 3px);padding:1px 5px 2px;border:2px solid var(--ink);border-radius:7px;background:var(--paper);line-height:1.15;white-space:nowrap}
+.case.on i{translate:0 -9px;scale:1.13;outline:5px solid var(--ye);animation:buru .16s infinite alternate}
+.case.on{z-index:2}.case.on span{background:var(--ye)}
+.case.next i{background:#17656b;border-style:dashed;box-shadow:none;display:grid;place-items:center;color:#6fc0c4;font-style:normal;font-size:calc(var(--s)*.45)}
+@keyframes buru{from{rotate:-2.500deg}to{rotate:2.500deg}}
+#shelf footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 12px;min-height:72px}
+#tip{margin:0;color:#fff;font-size:15px;line-height:1.3;word-break:auto-phrase}
+#tip.hot{color:var(--ye);font-size:18px}
+#pick{flex:none}
+
+/* 本物の ゲーム */
+#real{display:flex;flex-direction:column;background:var(--ink)}
+#real header{display:flex;align-items:center;gap:12px;padding:6px 10px 9px;background:var(--wood);border-bottom:3px solid var(--ink)}
+#realName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#realBox{flex:1;position:relative}
+#realBox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+
+/* 合体ゲーム */
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fuse header{position:absolute;inset:8px 8px auto;display:flex;gap:8px;align-items:center;pointer-events:none}
+#fuse header button{pointer-events:auto}
+#bar{position:relative;flex:1;height:46px;border:3px solid var(--ink);border-radius:15px;background:var(--paper);overflow:hidden}
+#bar i{position:absolute;inset:0 auto 0 0;width:0;background:#8fe07a;transition:width .15s}
+#bar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:var(--fs,16px);white-space:nowrap}
+#mute{width:46px;padding:0;display:grid;place-items:center;flex:none}
+#mute svg{width:25px;height:25px}
+#mute[aria-pressed=true]{background:var(--paper)}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#result{position:absolute;inset:auto 0 0;padding:0 12px 26px;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+#result button{pointer-events:auto}
+#result div{display:flex;gap:12px}
+
+/* 図鑑 */
+#book{background:#f3dfb4;overflow-y:auto;padding:0 12px 30px}
+#book header{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:10px 0;background:#f3dfb4;z-index:1}
+#book h2{font-size:24px}#bookCnt{margin-left:auto;font-size:15px}
+#bookBox{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-width:1000px;margin-inline:auto}
+#bookBox p{grid-column:1/-1;text-align:center;margin:18vh 0 0;font-size:18px}
+#bookBox button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px 7px;border:3px solid var(--ink);border-radius:17px;background:var(--paper);font-size:13px;line-height:1.2;box-shadow:0 4px 0 var(--ink);word-break:auto-phrase;overflow-wrap:anywhere}
+#bookBox .gold{background:var(--ye)}
+#bookBox canvas{width:100%;max-width:120px;height:auto}
+@media (prefers-reduced-motion:reduce){.case.on i{animation:none}}
+@media (max-width:359px){.case{font-size:11px;letter-spacing:-.5px}}

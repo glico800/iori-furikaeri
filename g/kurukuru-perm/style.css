@@ -1,0 +1,92 @@
+:root{color-scheme:light;--ink:#40263a;--paper:#fffaf3;--pink:#e8467c;--sun:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#8fd6c8;color:var(--ink);font:16px/1.3 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;overflow:hidden}
+canvas{display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0;font-weight:400}
+
+/* 今の画面（title / play / end）に関係ないものを 隠す */
+main:not(.title) #title,main:not(.end):not(.win) #end,main:not(.play) #irons,main:not(.play) #done,main:not(.cut):not(.fur):not(.town) #act,main:not(.end) #pan{display:none}
+main.title #home,main:not(.play) #meter{visibility:hidden}
+
+/* 上に出る表示 */
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px;pointer-events:none;z-index:2}
+header>*{height:48px;border-radius:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+header button{pointer-events:auto;flex:none}
+header button:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+#home{padding:0 9px 2px;font-size:13px;line-height:1.2}
+#home span{display:block}
+#mute{width:48px;padding:0;display:grid;place-items:center}
+#mute svg{width:25px;height:25px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#meter{position:relative;flex:1;max-width:420px;margin:0 auto;overflow:hidden}
+#meter i{position:absolute;inset:0;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+#meter b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:22px;padding-bottom:3px}
+
+/* 最初の画面と、できあがりの画面 */
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,5vh,56px) 12px clamp(12px,2.5vh,34px);text-align:center;pointer-events:none}
+section button{pointer-events:auto}
+h1,h2{line-height:1.08;color:var(--paper);-webkit-text-stroke:13px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--ink))}
+h1{font-size:clamp(40px,min(16vw,9.5vh),104px)}
+h1 span{display:block}
+h1 span:nth-child(1){color:var(--sun);rotate:-3deg}
+#title>div{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,560px)}
+small{text-wrap:balance;word-break:auto-phrase;font-size:clamp(11px,3vw,13px);color:var(--paper);padding:3px 12px 4px;border-radius:14px;background:rgba(64,38,58,.88)}
+
+/* アイロンをえらぶボタン */
+#irons{position:absolute;left:0;right:0;bottom:clamp(12px,2.2vh,28px);margin:auto;width:min(100% - 20px,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;z-index:1}
+#irons button{height:86px;padding:4px 2px 7px;border:4px solid var(--ink);border-radius:22px;background:var(--paper);box-shadow:0 6px 0 var(--ink);font-size:clamp(14px,4.3vw,19px);white-space:nowrap}
+#irons svg{display:block;margin:0 auto 1px;width:78px;height:40px;fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#irons button[aria-pressed=true]{translate:0 5px;box-shadow:0 1px 0 var(--ink);background:var(--pink);color:#fff}
+#irons button[aria-pressed=true] svg{stroke:#fff}
+#done{position:absolute;right:14px;bottom:128px;z-index:1}
+
+/* せりふ と 大きいボタン */
+#say{position:absolute;z-index:1;top:72px;left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);padding:7px 18px 10px;border-radius:22px;background:var(--paper);border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:clamp(17px,4.9vw,28px);text-align:center;pointer-events:none}
+#act{position:absolute;z-index:1;left:50%;translate:-50% 0;bottom:clamp(24px,4vh,44px);touch-action:manipulation}
+#act:active{translate:-50% 4px}
+#act:disabled{background:#a89aa5}
+
+/* パン */
+#pan{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+#pan span{font-size:15px;padding:5px 10px 7px;border-radius:14px;background:var(--ink);color:var(--paper)}
+#pan button{width:74px;height:62px;padding:0;border:4px solid var(--ink);border-radius:18px;background:#fff1cf;box-shadow:0 5px 0 var(--ink)}
+#pan button:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+#pan button:disabled canvas{opacity:0}
+#pan canvas{width:100%;height:100%;object-fit:contain}
+
+/* できあがり */
+#end{padding-top:66px}
+h2{font-size:clamp(34px,min(12vw,9vh),92px);color:var(--sun);animation:pop .4s cubic-bezier(.3,1.7,.5,1) both}
+.win h2{font-size:clamp(28px,min(10vw,9vh),84px);white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:center;gap:16px}
+.go{min-height:66px;padding:6px 24px 10px;border:4px solid var(--paper);border-radius:26px;background:var(--pink);color:#fff;font-size:clamp(20px,5.8vw,30px);box-shadow:0 0 0 4px var(--ink),0 8px 0 4px var(--ink);white-space:nowrap}
+#next{animation:hey .5s ease-in-out infinite alternate}
+.sub{min-height:54px;padding:4px 14px 7px;border:3px solid var(--ink);border-radius:18px;background:var(--paper);font-size:17px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.go:active,.sub:active{translate:0 4px}
+
+/* 横長の画面 */
+@media (min-aspect-ratio:11/10){
+  #title{flex-direction:row;align-items:center;padding:60px 24px 16px}
+  #title h1{width:34%;font-size:clamp(34px,min(7.4vw,17vh),110px)}
+  #title>div{width:34%}
+  #irons{right:auto;left:16px;bottom:0;top:60px;margin:auto 0;width:clamp(100px,14vw,150px);height:min(330px,100% - 76px);grid-template-columns:1fr;grid-auto-rows:1fr}
+  #irons button{height:auto}
+  #irons svg{height:min(40px,10vh)}
+  #done{bottom:24px;right:24px}
+  #end{padding:60px 20px 20px}
+  h2{align-self:flex-start;width:32%;font-size:clamp(24px,min(4.1vw,14vh),70px);white-space:nowrap}
+  #end>div{align-self:flex-end}
+  #end .row{flex-direction:column-reverse}
+  #say{top:12px;font-size:clamp(16px,2.4vw,28px);max-width:calc(100% - 200px)}
+  .town #act{bottom:14px;left:auto;right:20px;translate:0 0}
+  #title .go{font-size:clamp(18px,2.6vw,30px)}
+}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes hey{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}

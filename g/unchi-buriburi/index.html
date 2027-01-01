@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>うんちブリブリゲーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8fdcd6">
+  <meta name="description" content="おしりをタッチすると、うんちが出てきてあいさつするゲーム。でも、すぐにジャーっとながされます。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="うんちブリブリゲーム">
+  <meta property="og:description" content="おしりをタッチすると、うんちが出てきてあいさつするゲーム。でも、すぐにジャーっとながされます。">
+  <meta property="og:url" content="https://glico800.github.io/iori-unchi-buriburi/">
+  <meta property="og:image" content="https://glico800.github.io/iori-unchi-buriburi/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="トイレと おしりと うんち"></canvas>
+  <header id="hud" hidden>
+    <p><b id="lap">0</b>/10しゅう</p>
+    <button id="mute" type="button" aria-pressed="false" aria-label="おとを けす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <p>うんち<b id="num">0</b>こ</p>
+  </header>
+  <div id="say" aria-live="polite"></div>
+  <div id="title"><h1><span>うんち</span><span>ブリブリ</span><span>ゲーム</span></h1><div><button id="go" type="button">はじめる</button><small>声：HTS Voice "Mei" © 名古屋工業大学<br>CC BY 3.0（加工して使用）</small></div></div>
+</main>
+
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
